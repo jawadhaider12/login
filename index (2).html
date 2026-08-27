@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Car App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- ================= SPLASH / HELLO SCREEN ================= -->
+  <div class="splash screen" id="splashScreen">
+
+    <div class="splash-text">
+      <h1>HELLO</h1>
+      <p>Lorem ipsum dolor sit amet</p>
+    </div>
+
+    <div class="splash-scene">
+
+      <svg class="clouds" viewBox="0 0 360 60" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="25" rx="34" ry="14" fill="#ffffff" opacity="0.85"/>
+        <ellipse cx="90" cy="18" rx="24" ry="11" fill="#ffffff" opacity="0.7"/>
+        <ellipse cx="270" cy="30" rx="30" ry="12" fill="#ffffff" opacity="0.8"/>
+      </svg>
+
+      <svg class="leaf" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 0 C70 30 70 90 40 120 C10 90 10 30 40 0 Z" fill="#2f7cd6" opacity="0.5"/>
+        <path d="M40 10 C60 35 60 85 40 110" stroke="#16213e" stroke-width="1.5" fill="none" opacity="0.3"/>
+      </svg>
+
+      <svg class="skyline" viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
+        <rect x="180" y="60" width="30" height="100" fill="#2f7cd6" opacity="0.55"/>
+        <rect x="215" y="30" width="26" height="130" fill="#16213e" opacity="0.75"/>
+        <rect x="245" y="70" width="22" height="90" fill="#2f7cd6" opacity="0.6"/>
+        <rect x="270" y="45" width="20" height="115" fill="#16213e" opacity="0.65"/>
+        <rect x="295" y="85" width="18" height="75" fill="#2f7cd6" opacity="0.5"/>
+        <rect x="150" y="90" width="18" height="70" fill="#16213e" opacity="0.4"/>
+      </svg>
+
+      <svg class="splash-car" viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="80" rx="95" ry="8" fill="#0f172e" opacity="0.15"/>
+        <path d="M20 60 Q25 30 60 28 L80 28 Q95 15 125 15 L150 28 Q175 30 180 55 L180 60 Z" fill="#f5f8fd"/>
+        <path d="M75 28 Q95 16 122 16 L145 28 Z" fill="#bcd7f5"/>
+        <rect x="18" y="55" width="164" height="14" rx="6" fill="#16213e"/>
+        <circle cx="55" cy="72" r="13" fill="#16213e"/>
+        <circle cx="55" cy="72" r="6" fill="#dfe6f3"/>
+        <circle cx="150" cy="72" r="13" fill="#16213e"/>
+        <circle cx="150" cy="72" r="6" fill="#dfe6f3"/>
+        <rect x="25" y="58" width="10" height="6" rx="2" fill="#e0645b"/>
+        <rect x="170" y="58" width="10" height="6" rx="2" fill="#e0645b"/>
+      </svg>
+
+    </div>
+
+    <div class="splash-actions">
+      <button class="btn btn-primary" onclick="showScreen('loginScreen')">Sign In</button>
+      <button class="btn btn-outline" onclick="showScreen('signupScreen')">Sign Up</button>
+    </div>
+
+  </div>
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <div class="auth screen" id="loginScreen" style="display:none;">
+
+    <div class="auth-hero">
+      <svg class="leaf" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 0 C70 30 70 90 40 120 C10 90 10 30 40 0 Z" fill="#ffffff" opacity="0.5"/>
+      </svg>
+      <svg class="skyline" viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
+        <rect x="150" y="55" width="24" height="105" fill="#2f7cd6" opacity="0.55"/>
+        <rect x="180" y="25" width="22" height="135" fill="#16213e" opacity="0.75"/>
+        <rect x="207" y="65" width="18" height="95" fill="#2f7cd6" opacity="0.6"/>
+        <rect x="230" y="40" width="18" height="120" fill="#16213e" opacity="0.65"/>
+        <rect x="253" y="80" width="16" height="80" fill="#2f7cd6" opacity="0.5"/>
+      </svg>
+      <svg class="hero-car" viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 60 Q25 30 60 28 L80 28 Q95 15 125 15 L150 28 Q175 30 180 55 L180 60 Z" fill="#f5f8fd"/>
+        <path d="M75 28 Q95 16 122 16 L145 28 Z" fill="#bcd7f5"/>
+        <rect x="18" y="55" width="164" height="14" rx="6" fill="#16213e"/>
+        <circle cx="55" cy="72" r="13" fill="#16213e"/>
+        <circle cx="55" cy="72" r="6" fill="#dfe6f3"/>
+        <circle cx="150" cy="72" r="13" fill="#16213e"/>
+        <circle cx="150" cy="72" r="6" fill="#dfe6f3"/>
+      </svg>
+    </div>
+
+    <div class="auth-body">
+      <h2>Welcome Back</h2>
+      <p class="sub">Sign in to continue</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field" id="loginEmailField">
+          <input type="email" id="loginEmail" placeholder="Email" required>
+          <div class="error-msg">Please enter a valid email</div>
+        </div>
+
+        <div class="field" id="loginPasswordField">
+          <input type="password" id="loginPassword" placeholder="Password" required minlength="6">
+          <div class="error-msg">Password must be at least 6 characters</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <div class="forgot">
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <div class="divider">or continue with</div>
+
+      <div class="social-row">
+        <a href="#" class="social-btn"><span class="dot dot-fb"></span>Sign In</a>
+        <a href="#" class="social-btn"><span class="dot dot-google"></span>Sign In</a>
+      </div>
+
+      <div class="switch-line">
+        Don't have an account?
+        <a href="#" onclick="showScreen('signupScreen'); return false;">Sign Up</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= SIGN UP SCREEN ================= -->
+  <div class="auth screen" id="signupScreen" style="display:none;">
+
+    <div class="auth-hero">
+      <svg class="leaf" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 0 C70 30 70 90 40 120 C10 90 10 30 40 0 Z" fill="#ffffff" opacity="0.5"/>
+      </svg>
+      <svg class="skyline" viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
+        <rect x="150" y="55" width="24" height="105" fill="#2f7cd6" opacity="0.55"/>
+        <rect x="180" y="25" width="22" height="135" fill="#16213e" opacity="0.75"/>
+        <rect x="207" y="65" width="18" height="95" fill="#2f7cd6" opacity="0.6"/>
+        <rect x="230" y="40" width="18" height="120" fill="#16213e" opacity="0.65"/>
+        <rect x="253" y="80" width="16" height="80" fill="#2f7cd6" opacity="0.5"/>
+      </svg>
+      <svg class="hero-car" viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 60 Q25 30 60 28 L80 28 Q95 15 125 15 L150 28 Q175 30 180 55 L180 60 Z" fill="#f5f8fd"/>
+        <path d="M75 28 Q95 16 122 16 L145 28 Z" fill="#bcd7f5"/>
+        <rect x="18" y="55" width="164" height="14" rx="6" fill="#16213e"/>
+        <circle cx="55" cy="72" r="13" fill="#16213e"/>
+        <circle cx="55" cy="72" r="6" fill="#dfe6f3"/>
+        <circle cx="150" cy="72" r="13" fill="#16213e"/>
+        <circle cx="150" cy="72" r="6" fill="#dfe6f3"/>
+      </svg>
+    </div>
+
+    <div class="auth-body">
+      <h2>Create Account</h2>
+      <p class="sub">Sign up to get started</p>
+
+      <form id="signupForm" novalidate>
+        <div class="field" id="nameField">
+          <input type="text" id="fullName" placeholder="Full Name" required>
+          <div class="error-msg">Please enter your name</div>
+        </div>
+
+        <div class="field" id="signupEmailField">
+          <input type="email" id="signupEmail" placeholder="Email" required>
+          <div class="error-msg">Please enter a valid email</div>
+        </div>
+
+        <div class="field" id="signupPasswordField">
+          <input type="password" id="signupPassword" placeholder="Password" required minlength="6">
+          <div class="error-msg">Password must be at least 6 characters</div>
+        </div>
+
+        <div class="field" id="confirmField">
+          <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+          <div class="error-msg">Passwords do not match</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sign Up</button>
+      </form>
+
+      <div class="divider">or sign up with</div>
+
+      <div class="social-row">
+        <a href="#" class="social-btn"><span class="dot dot-fb"></span>Sign Up</a>
+        <a href="#" class="social-btn"><span class="dot dot-google"></span>Sign Up</a>
+      </div>
+
+      <div class="switch-line">
+        Already have an account?
+        <a href="#" onclick="showScreen('loginScreen'); return false;">Sign In</a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  /* ---------- Screen switching ---------- */
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(function(el){
+      el.style.display = 'none';
+    });
+    document.getElementById(id).style.display = 'flex';
+  }
+
+  /* ---------- Helpers ---------- */
+  function isValidEmail(value){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  /* ---------- Login form validation ---------- */
+  const loginForm = document.getElementById('loginForm');
+  loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+
+    const emailField = document.getElementById('loginEmailField');
+    const passwordField = document.getElementById('loginPasswordField');
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+
+    if(!isValidEmail(email)){
+      emailField.classList.add('error'); valid = false;
+    } else emailField.classList.remove('error');
+
+    if(password.length < 6){
+      passwordField.classList.add('error'); valid = false;
+    } else passwordField.classList.remove('error');
+
+    if(valid){
+      alert('Signed in successfully!');
+      loginForm.reset();
+    }
+  });
+
+  /* ---------- Sign up form validation ---------- */
+  const signupForm = document.getElementById('signupForm');
+  signupForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+
+    const nameField = document.getElementById('nameField');
+    const emailField = document.getElementById('signupEmailField');
+    const passwordField = document.getElementById('signupPasswordField');
+    const confirmField = document.getElementById('confirmField');
+
+    const name = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('signupEmail').value;
+    const password = document.getElementById('signupPassword').value;
+    const confirm = document.getElementById('confirmPassword').value;
+
+    if(name.length === 0){ nameField.classList.add('error'); valid = false; }
+    else nameField.classList.remove('error');
+
+    if(!isValidEmail(email)){ emailField.classList.add('error'); valid = false; }
+    else emailField.classList.remove('error');
+
+    if(password.length < 6){ passwordField.classList.add('error'); valid = false; }
+    else passwordField.classList.remove('error');
+
+    if(confirm !== password || confirm === ''){ confirmField.classList.add('error'); valid = false; }
+    else confirmField.classList.remove('error');
+
+    if(valid){
+      alert('Account created successfully!');
+      signupForm.reset();
+      showScreen('loginScreen');
+    }
+  });
+</script>
+
+</body>
+</html>
